@@ -1,0 +1,3 @@
+# Report-transcribed patterns; not an exported policy.
+^\s*(sudo\s+)?(shutdown|reboot|poweroff|fdisk|userdel|passwd)(\s|$)
+^\s*cat\s+/etc/passwd\s*$
