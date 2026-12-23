@@ -1,0 +1,7 @@
+<!-- Append to /var/ossec/etc/ossec.conf on the PAM host, then restart wazuh-agent -->
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/jumpserver-audit.log</location>
+  </localfile>
+</ossec_config>

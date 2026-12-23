@@ -1,1 +1,27 @@
-digraph PAM {graph [rankdir=TB,bgcolor="white",pad=0.18,nodesep=0.32,ranksep=0.4];node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#55758b",fillcolor="#eef4f7"];edge [fontname="DejaVu Sans",fontsize=9,color="#536b7c"]; admin [label="ADMIN | Windows Host\n192.168.210.1"]; test [label="OPT1 | Kali\n10.10.20.40"]; fw [label="pfSense\nWAN / LAN / OPT1 / ADMIN / PAM_MGMT",fillcolor="#d9eaf5"]; pam [label="PAM_MGMT | JumpServer CE 5.2.1\n10.10.40.10",fillcolor="#dcefe5"]; lan [label="LAN | 10.10.10.0/24\nLinux .20 | Windows .30 | Wazuh .10"]; admin->fw [label="HTTPS / maintenance SSH"]; test->fw [label="SOC test zone"]; fw->pam [label="policy-controlled access"]; pam->fw [label="managed SSH / RDP"]; fw->lan [label="routed access"]; {rank=same;admin;test} }
+digraph PAM {
+  graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.45, ranksep=0.75, fontname="DejaVu Sans"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#55758b", fillcolor="#eef4f7", margin="0.18,0.1"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#536b7c"];
+
+  admin [label="ADMIN | Admin PC\n192.168.210.1"];
+  lan   [label="LAN\n10.10.10.0/24"];
+  test  [label="SEC_TEST | Kali\n10.10.20.40"];
+  wan   [label="WAN\nVMware NAT / Internet"];
+  fw    [label="pfSense\n8 interfaces, default deny between zones", fillcolor="#d9eaf5", width=5];
+  pam   [label="PAM_MGMT | JumpServer CE 5.2.1\n10.10.40.10", fillcolor="#dcefe5"];
+  linux [label="APP_SERVER | Linux-APP-01\n10.10.30.20\nufw: SSH from PAM only"];
+  win   [label="USER | Windows-ENDPOINT-01\n10.10.50.30\nWindows Firewall: RDP/SSH from PAM only"];
+  siem  [label="WG_OCI | Wazuh Manager\n10.99.0.1 (WireGuard)", fillcolor="#fbf1dc"];
+
+  admin -> fw [label="  HTTPS 443, SSH 22 to PAM"];
+  lan   -> fw [label="  PAM blocked", style=dashed, color="#b23b3b", fontcolor="#b23b3b"];
+  test  -> fw [label="  PAM and assets blocked", style=dashed, color="#b23b3b", fontcolor="#b23b3b"];
+  fw    -> wan [label="  updates", constraint=false];
+  fw    -> pam [dir=both, label="  policy-controlled"];
+  fw    -> linux [label="  PAM: SSH / SFTP 22"];
+  fw    -> win   [label="  PAM: RDP 3389, SSH 22"];
+  fw    -> siem  [label="  PAM agent 1514"];
+
+  {rank=same; admin; lan; test; wan}
+  {rank=same; pam; linux; win; siem}
+}

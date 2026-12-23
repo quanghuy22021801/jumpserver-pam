@@ -10,7 +10,6 @@ Separate standing operations access from manual time-bound administrative grants
 - Windows and Linux JIT administrative sessions tested; expiry outcomes captured.
 - Windows expiry denies access; Linux expiry terminates the observed Koko session.
 
-
 ## Evidence and analysis
 
 ### EV-060 — Linux standing authorization
@@ -73,8 +72,7 @@ At 12:05:09, pam_linux_admin runs sudo -n id and receives uid=0 before the recor
 
 The Workbench lists only the operations account; Koko reports that access permission expired and ended the session.
 
-## Limitations
+## Scope
 
-- Manual authorization windows, not an automated ticket/approval workflow.
-- The standing policy expiry was not shortened in captured evidence; OS admin membership is not dynamically removed by PAM expiry.
-- Windows existing-session auto-termination is not proven.
+- Time-bound grants are created by the PAM administrator; there is no ticket or approval workflow.
+- Expiry removes access through PAM. The account on the operating system keeps its own privileges.

@@ -1,0 +1,11 @@
+/var/log/jumpserver-audit.log {
+  su root syslog
+  daily
+  rotate 14
+  compress
+  missingok
+  notifempty
+  postrotate
+    /usr/lib/rsyslog/rsyslog-rotate
+  endscript
+}

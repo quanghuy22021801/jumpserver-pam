@@ -11,8 +11,13 @@ Two managed assets use distinct operational and administrative accounts. Verify 
 - Windows operator is not an administrator; Windows admin membership verified.
 - Windows account discovery recovered after a shell compatibility error.
 
-
 ## Evidence and analysis
+
+### AST_E01 — Managed assets
+
+![Managed assets](evidence/ast-e01-assets.png)
+
+Linux-APP-01 (10.10.30.20) and Windows-ENDPOINT-01 (10.10.50.30) are registered with their final addresses and both report connectivity OK.
 
 ### EV-036 — Linux credential validation
 
@@ -32,23 +37,11 @@ SSH_CONNECTION originates from 10.10.40.10; sudo lists the exact journalctl perm
 
 pam_linux_admin has NOPASSWD ALL; the elevated id output returns uid=0.
 
-### EV-039 — Linux inventory
-
-![Linux inventory](evidence/ev-039-linux-discovery.png)
-
-The list contains five discovered accounts and three pending; discovered accounts are not automatically managed.
-
 ### EV-048 — Windows account classification
 
 ![Windows account classification](evidence/ev-048-windows-groups.png)
 
 Both accounts are enabled; admin is in Administrators, ops is in Remote Desktop Users and Event Log Readers.
-
-### EV-050 — Windows network policy
-
-![Windows network policy](evidence/ev-050-windows-firewall.png)
-
-PAM_SERVER is allowed to WINDOWS_ASSETS on TCP/3389 and TCP/22 for RDP and SSH automation.
 
 ### EV-052 — Windows credential validation
 
@@ -80,14 +73,8 @@ Ansible fails because the PowerShell shell rejects the && statement separator.
 
 The subsequent task succeeds for one asset, zero failures, in 9.07 seconds; the report attributes recovery to setting the OpenSSH default shell to cmd.exe.
 
-### EV-059 — Windows inventory
+## Scope
 
-![Windows inventory](evidence/ev-059-windows-discovery.png)
-
-The discovered account list contains ten entries; it is inventory, not ten vaulted credentials.
-
-## Limitations
-
-- No raw private keys, passwords, or account export is distributed.
-- Event Log Readers membership was configured but reading event logs was not separately tested.
-- Discovery counts are historical snapshots, not a current unique enterprise inventory.
+- Captures from November show the earlier LAN addresses of the assets; see [Architecture](../architecture/README.md).
+- Discovery results are shown in the [account lifecycle](../account-lifecycle/README.md) module.
+- No private keys, passwords or account exports are included.

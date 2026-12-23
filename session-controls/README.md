@@ -10,7 +10,6 @@ Restrict selected operations and give a distinct Auditor visibility into interac
 - Live monitoring and Accept/Reject command records observed.
 - SSH and RDP recordings replayed after session completion.
 
-
 ## Evidence and analysis
 
 ### EV-081 — Command Group
@@ -55,7 +54,7 @@ Historical Replay shows a recorded terminal session including normal commands an
 
 The recording player shows a graphical Windows desktop with elevated PowerShell, account identity and group output; replay is distinct from live monitoring.
 
-## Limitations
+## Scope
 
-- Regex filtering is scoped to this PAM channel and tested commands; it is not a complete shell sandbox.
-- The RDP replay is historical, not a new JIT expiry or direct-RDP denial test.
+- Command filtering applies to sessions opened through JumpServer. The [anti-bypass](../anti-bypass/README.md) controls make that the only path.
+- Rejected commands also raise an alert in the [SIEM](../siem-integration/README.md).

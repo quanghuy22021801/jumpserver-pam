@@ -1,0 +1,8 @@
+# Add to /opt/jumpserver/config/config.txt, then restart JumpServer.
+# Never commit the real config.txt: it contains SECRET_KEY and BOOTSTRAP_TOKEN.
+SYSLOG_ENABLE=true
+# Gateway of the JumpServer Docker network, where rsyslog listens
+SYSLOG_ADDR=192.168.250.1:5140
+SYSLOG_FACILITY=local2
+# 2 = UDP
+SYSLOG_SOCKTYPE=2

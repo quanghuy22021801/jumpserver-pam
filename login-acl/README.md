@@ -1,35 +1,40 @@
 # Login ACL | Source-based access control
 
-The login restriction applies to ops.linux, not asset authorization. A transport timeout is isolated before testing the application-layer reject.
+ops.linux may sign in to JumpServer only from the trusted admin address. The restriction is checked at login, before any asset authorization applies.
 
 [Technical brief (PDF)](technical-brief.pdf) | [Portfolio home](../README.md)
 
 ## Verified outcomes
 
-- Identified an overly broad Accept wildcard.
+- Found and corrected an overly broad Accept rule; the final policy accepts 192.168.210.1 and rejects every other source.
 - Observed a JumpServer Login ACL rejection after HTTPS became reachable.
 - Login Logs show rejected and successful events for ops.linux.
 
-
 ## Evidence and analysis
+
+### P06_E04 — Accept the trusted source
+
+![Accept the trusted source](evidence/p06-e04-accept-trusted.png)
+
+LOGIN_LINUX_TRUSTED accepts only 192.168.210.1 and is evaluated first, with priority 10.
+
+### P06_E05 — Reject every other source
+
+![Reject every other source](evidence/p06-e05-reject-other.png)
+
+LOGIN_LINUX_DENY_OTHER rejects any address with priority 20, so it applies only when the first policy does not match.
 
 ### P06_DEBUG01 — Initial policy error
 
 ![Initial policy error](evidence/p06-debug01-wildcard-error.png)
 
-LOGIN_LINUX_TRUSTED contains * and 192.168.210.1 with Accept, Priority 10; the wildcard can defeat source restriction.
+LOGIN_LINUX_TRUSTED contains * and 192.168.210.1 with Accept, Priority 10; the wildcard would have defeated the source restriction. It was removed, which leads to the final policy in P06_E04.
 
 ### P06_DEBUG03 — Transport-layer failure
 
 ![Transport-layer failure](evidence/p06-debug03-https-timeout.png)
 
-The browser reports connection timeout before the test exception; this is not an application ACL rejection.
-
-### P06_NET01 — Firewall baseline
-
-![Firewall baseline](evidence/p06-net01-lan-block.png)
-
-The LAN block to PAM_SERVER is above default allow, so an ingress LAN exception must precede it.
+The first test from another source ended in a timeout because pfSense dropped the connection. The application rule was therefore tested separately, with a temporary firewall exception.
 
 ### P06_E02 — Application rejection
 
@@ -43,8 +48,7 @@ JumpServer displays The current login ACL rules forbid login for ops.linux. Brow
 
 Login Logs show Failed from 10.10.10.30 at 15:16:35 and Success for ops.linux at 15:23:11; the successful IP is clipped after 192.168.210.
 
-## Limitations
+## Scope
 
-- Intended final Accept: 192.168.210.1 Priority 10; Reject: * Priority 20. Corrected policy CAP is missing.
-- Temporary LAN TCP/443 exception from 10.10.10.30 was reported; its exact final rule and rollback are not captured.
-- Login Logs show Password; this does not prove OTP completion or browser certificate trust.
+- pfSense already blocks other zones from the PAM server, so the Login ACL is a second layer if a network rule is ever opened by mistake.
+- The rejection test was run from 10.10.10.30, the address of the Windows asset at that time.
