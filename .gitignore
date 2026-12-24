@@ -17,3 +17,7 @@ secrets/
 recordings/
 __pycache__/
 .DS_Store
+*.dump.gz
+config.txt
+client.keys
+*.docx

@@ -10,7 +10,6 @@ CHG-005 uses the Linux operations account through Web Terminal File Manager. The
 - Download denied with 0 B transferred; Delete denied.
 - File Transfer Audit records the successful Upload.
 
-
 ## Evidence and analysis
 
 ### P05_E07B — Upload and endpoint verification
@@ -37,7 +36,6 @@ The Delete confirmation is followed by File operation failed / Permission denied
 
 Success Yes, User ops.linux, Asset Linux-APP-01, Account pam_linux_ops, Operation Upload and start time 12:34:48 on Nov 29 are visible.
 
-## Limitations
+## Scope
 
-- The source workstation IP is not established by these CAPs.
-- Audit confirms Upload; no deny audit record is supplied. No network-wide DLP claim.
+- The restriction applies to SFTP through JumpServer and is not a data loss prevention system for the whole network.

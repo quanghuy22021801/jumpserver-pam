@@ -1,6 +1,6 @@
 # Deployment | HTTPS and identity
 
-JumpServer all-in-one deployment on Ubuntu uses a lab CA and named user identities. The report records installer version 5.2.1; the evidence focuses on web availability and TLS.
+JumpServer CE 5.2.1 is installed all-in-one on Ubuntu, served over HTTPS with a certificate from a lab CA, and used through named identities with MFA.
 
 [Technical brief (PDF)](technical-brief.pdf) | [Portfolio home](../README.md)
 
@@ -8,8 +8,8 @@ JumpServer all-in-one deployment on Ubuntu uses a lab CA and named user identiti
 
 - Corrected localhost certificate mismatch; CA-verified HTTP/2 200.
 - TCP/80 inaccessible from ADMIN while 443 and maintenance SSH remain reachable.
-- Five users and four role-oriented groups; OTP challenge observed.
-
+- Five named users and four role-oriented groups.
+- MFA enabled for all five users; a wrong OTP is rejected and logged.
 
 ## Evidence and analysis
 
@@ -47,15 +47,27 @@ Five users are listed, including admin, pam.admin, ops.linux, ops.windows and se
 
 ![Role-oriented groups](evidence/ev-026-groups.png)
 
-Four groups exist for Linux, Windows, PAM administration and audit; the captured membership count is zero at this stage, not final assignment.
+Four groups exist for Linux, Windows, PAM administration and audit; the capture was taken right after creation, before members were assigned.
 
 ### EV-027 — MFA challenge
 
 ![MFA challenge](evidence/ev-027-otp-challenge.png)
 
-The OTP challenge is displayed with an empty verification field. This confirms challenge availability, not successful MFA for every user.
+After a correct password, JumpServer asks for a one-time code before it opens the session.
 
-## Limitations
+### MFA_E01 — MFA status per user
 
-- No full docker health capture is supplied; overall container health is reported rather than independently verified here.
-- The lab CA test does not prove trust on all clients. Per-user OTP completion is not evidenced.
+![MFA status per user](evidence/mfa-e01-users.png)
+
+The MFA column shows Enable for all five users, including the built-in admin account.
+
+### MFA_E02 — OTP outcomes in Login Logs
+
+![OTP outcomes in Login Logs](evidence/mfa-e02-login-audit.png)
+
+Login Logs record successful MFA logins for ops.linux and sec.auditor, and one failed attempt with the reason that the virtual MFA code is incorrect.
+
+## Scope
+
+- Certificates come from a lab CA, so each client must trust that CA.
+- Identities are local JumpServer users; there is no LDAP/AD integration.

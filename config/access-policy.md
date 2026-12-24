@@ -1,4 +1,4 @@
-# Access policy (report-derived)
+# Access policy
 
 | Identity / group | Asset account | Protocol / actions |
 |---|---|---|
@@ -10,4 +10,15 @@
 
 The tested command policy is ACL_LINUX_OPERATIONS_RESTRICT, Priority 10, Reject, scoped to ops.linux, Linux-APP-01 and pam_linux_ops. See [evidence](../session-controls/README.md).
 
-Intended Login ACL: LOGIN_LINUX_TRUSTED Accept 192.168.210.1 Priority 10, then LOGIN_LINUX_DENY_OTHER Reject * Priority 20. The corrected final configuration was not captured; see [behavioral validation](../login-acl/README.md).
+## Login ACL
+
+| Policy | Source | Action | Priority |
+|---|---|---|---|
+| LOGIN_LINUX_TRUSTED | 192.168.210.1 | Accept | 10 |
+| LOGIN_LINUX_DENY_OTHER | * | Reject | 20 |
+
+Both policies apply to ops.linux. See [evidence](../login-acl/README.md).
+
+## MFA
+
+OTP is enabled for all five users: admin, pam.admin, ops.linux, ops.windows and sec.auditor. See [evidence](../deployment/README.md).

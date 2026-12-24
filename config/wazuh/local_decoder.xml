@@ -1,0 +1,40 @@
+<!-- JumpServer audit log (syslog via rsyslog) -->
+<decoder name="jumpserver">
+  <program_name>^jumpserver</program_name>
+</decoder>
+
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">^(\w+_log) - </regex>
+  <order>jms.type</order>
+</decoder>
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">"username":\s*"([^"]*)"</regex>
+  <order>dstuser</order>
+</decoder>
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">"user":\s*"([^"]*)"</regex>
+  <order>jms.user</order>
+</decoder>
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">"ip":\s*"([^"]*)"</regex>
+  <order>srcip</order>
+</decoder>
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">"remote_addr":\s*"([^"]*)"</regex>
+  <order>srcip</order>
+</decoder>
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">"asset":\s*"([^"]*)"</regex>
+  <order>jms.asset</order>
+</decoder>
+<decoder name="jumpserver-fields">
+  <parent>jumpserver</parent>
+  <regex type="pcre2">"input":\s*"([^"]*)"</regex>
+  <order>jms.command</order>
+</decoder>

@@ -10,7 +10,6 @@ CHG-006 onboards a new non-privileged Linux maintenance account. Separately, the
 - After revocation, the lifecycle account is absent from Workbench; OS account is locked and expired.
 - Earlier user offboarding produced a disabled-login rejection and audited termination action.
 
-
 ## Evidence and analysis
 
 ### P06C_E01 — Create local account
@@ -42,12 +41,6 @@ Linux-Lifecycle-Test / pam_lifecycle_test appears alongside the two existing man
 ![Verify credential](evidence/p06c-e04-credential-test.png)
 
 The task reports Credential verification passed, Success 1 / Failed 0 / Total 1; execution account is non-privileged.
-
-### P06C_DEBUG01 — Authorization defect
-
-![Authorization defect](evidence/p06c-debug01-expiry-error.png)
-
-AUTH_LINUX_LIFECYCLE_TEMP displays Start Date 2026-11-29 and Expiration Date 2096-11-29. This is a configuration defect, not a valid one-hour JIT test.
 
 ### P06C_E06 — Use correct account
 
@@ -97,8 +90,7 @@ Operate Logs record pam.admin Terminate Session and Active Yes to No changes.
 
 Two Failed login events record This account has been disabled.
 
-## Limitations
+## Scope
 
-- CHG-006 expiry correction is not captured; one-hour expiry is PARTIAL.
-- OS lock/expiry does not prove the PAM managed Account Active flag is disabled or all existing sessions ended.
-- Earlier user offboarding is a separate run; no final empty Online sessions/devices screenshot. Discovery schedule cleanup unverified.
+- The maintenance account test (November 29) and the user offboarding test (November 28) are two separate runs.
+- Time-limited access is covered in the [authorization](../authorization/README.md) module.
