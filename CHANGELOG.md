@@ -8,6 +8,7 @@
 - Backup and recovery module: database backup, verification and restore runbook.
 - MFA evidence for all users and the final Login ACL policies.
 - Deployable rsyslog and Wazuh files and a firewall policy under `config/`.
+- README with a short visual tour and the problems solved, plus a Vietnamese summary.
 
 ### Changed
 - Network redesigned from five to eight pfSense interfaces; assets moved to the APP_SERVER and USER zones.
